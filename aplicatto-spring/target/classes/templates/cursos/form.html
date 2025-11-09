@@ -1,0 +1,10 @@
+<!DOCTYPE html><html lang="es" xmlns:th="http://www.thymeleaf.org"><head>
+<meta charset="UTF-8"><title>Nuevo Curso</title><link rel="stylesheet" th:href="@{/css/style.css}" href="/css/style.css"></head><body>
+<header class="topbar"><h1>Nuevo Curso</h1><nav><a th:href="@{/cursos}">Volver</a></nav></header>
+<main class="container"><form class="card" th:action="@{/cursos}" th:object="${curso}" method="post">
+<label>Nombre <input type="text" th:field="*{nombre}" required></label>
+<label>Descripción <textarea th:field="*{descripcion}" rows="4"></textarea></label>
+<label>Docente (usuario con rol DOCENTE) <select th:field="*{docente.id}" required>
+<option value="">Seleccione…</option><option th:each="d: ${docentes}" th:value="${d.id}" th:text="${d.nombre}">Docente</option></select></label>
+<div class="actions"><button type="submit">Guardar</button></div></form></main>
+<footer class="footer"><small>Cursos · Form</small></footer></body></html>
